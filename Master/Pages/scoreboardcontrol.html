@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Match Controls</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #001f3f, #003566);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 2.5rem;
+      color: #f1c40f;
+    }
+
+    /* Layout for teams */
+    .teams-container {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-bottom: 50px;
+    }
+
+    .team-panel {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px 30px;
+      border-radius: 15px;
+      width: 280px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .team-name {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      color: #f39c12;
+    }
+
+    .team-score {
+      font-size: 3rem;
+      font-weight: bold;
+      background: #f39c12;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 12px;
+      margin: 0 auto 20px;
+      width: 120px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .buttons button {
+      font-size: 1.5rem;
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f39c12;
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    .buttons button:hover {
+      background: #e67e22;
+      transform: scale(1.1);
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      margin-top: 20px;
+    }
+    .action-buttons button {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .action-buttons button:hover {
+      transform: scale(1.05);
+    }
+    #startBtn { background: #27ae60; color: white; }
+    #pauseBtn { background: #2980b9; color: white; }
+    #endBtn   { background: #c0392b; color: white; }
+    #exitBtn  { background: #7f8c8d; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Match Controls</h1>
+  <div id="timerDisplay"
+      style="font-size: 3rem; text-align: center; font-weight: bold; margin-bottom: 30px;">
+    --:--
+  </div>
+
+  <!-- Teams -->
+  <div class="teams-container">
+    <!-- Team 1 -->
+    <div class="team-panel" id="team1">
+      <div class="team-name"></div>
+      <div class="team-score" id="score1">0</div>
+      <div class="buttons">
+        <button onclick="changeScore('team1','increase')">+</button>
+        <button onclick="changeScore('team1','decrease')">-</button>
+      </div>
+    </div>
+
+    <!-- Team 2 -->
+    <div class="team-panel" id="team2">
+      <div class="team-name"></div>
+      <div class="team-score" id="score2">0</div>
+      <div class="buttons">
+        <button onclick="changeScore('team2','increase')">+</button>
+        <button onclick="changeScore('team2','decrease')">-</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button id="startBtn" onclick="startTimer()">▶ Start</button>
+    <button id="pauseBtn" onclick="pauseTimer()">⏸ Pause</button>
+    <button id="langBtn" onclick="toggleLanguage()">🌐 Language</button>
+    <button id="roleBtn" onclick="toggleTeamRoles()">🔄 Change Roles</button>
+    <button id="endBtn" onclick="endMatch()">🏁 End Match</button>
+    <button id="exitBtn" onclick="exitPage()">❌ Exit</button>
+  </div>
+  <script src="../../Utils/Scripts/common.js"></script>
+  <script>
+
+    // Set team names in UI
+    document.querySelector("#team1 .team-name").textContent = liveAction.teams.team1;
+    document.querySelector("#team2 .team-name").textContent = liveAction.teams.team2;
+
+    // Save liveAction object to localStorage
+    function initLiveAction() {
+      localStorage.setItem("liveAction", JSON.stringify(liveAction));
+    }
+
+    const scores = { team1: 0, team2: 0 };
+
+    // Update scores
+    function changeScore(team, action) {
+      if (action === "increase") {
+        scores[team]++;
+      } else if (action === "decrease" && scores[team] > 0) {
+        scores[team]--;
+      }
+
+      if (team === "team1") {
+        document.getElementById("score1").textContent = scores[team];
+      } else {
+        document.getElementById("score2").textContent = scores[team];
+      }
+
+      liveAction = JSON.parse(localStorage.getItem("liveAction") || "{}");
+      liveAction.scoreAction = action + team;
+      localStorage.setItem("liveAction", JSON.stringify(liveAction));
+    }
+
+    // Timer controls
+    function startTimer() {
+      liveAction = JSON.parse(localStorage.getItem("liveAction") || "{}");
+      liveAction.timer = "start";
+      localStorage.setItem("liveAction", JSON.stringify(liveAction));
+    }
+    function pauseTimer() {
+      liveAction = JSON.parse(localStorage.getItem("liveAction") || "{}");
+      liveAction.timer = "pause";
+      localStorage.setItem("liveAction", JSON.stringify(liveAction));
+    }
+
+    // End match
+    function endMatch() {
+      const userConfirmed = confirm("Do you want to end the match?");
+      if (userConfirmed) {
+        liveAction = JSON.parse(localStorage.getItem("liveAction") || "{}");
+        liveAction.match = "end";
+        localStorage.setItem("liveAction", JSON.stringify(liveAction));
+      } else {
+        alert("Match continues!");
+      }
+    }
+
+    //Toggle Team Roles
+    function toggleTeamRoles() {
+      liveAction = JSON.parse(localStorage.getItem("liveAction") || "{}");
+      liveAction.role = "altRole";
+      localStorage.setItem("liveAction", JSON.stringify(liveAction));
+    }
+
+    // Toggle language
+    function toggleLanguage() {
+      liveAction = JSON.parse(localStorage.getItem("liveAction") || "{}");
+      liveAction.lang = "altLang";
+      localStorage.setItem("liveAction", JSON.stringify(liveAction));
+      liveAction.lang = ""; // Reset after action
+    }
+
+    // Exit page
+    function exitPage() {
+      const userConfirmed = confirm("Do you want to exit this page?");
+      if (userConfirmed) {
+        localStorage.removeItem("liveAction");
+        window.electronAPI.closeScoreboardControllerWindow();
+        } else {
+        alert("Exit canceled. You are still on the page.");
+      }
+    }
+    // Initialize storage
+    initLiveAction();
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "liveAction") {
+        const liveAction = JSON.parse(localStorage.getItem("liveAction") || "{}");
+        // ✅ Update timer display live
+        if (typeof liveAction.currentTime === "number") {
+          const minutes = Math.floor(liveAction.currentTime / 60);
+          const seconds = liveAction.currentTime % 60;
+
+          const timerDisplay = document.getElementById("timerDisplay");
+          if (timerDisplay) {
+            timerDisplay.textContent =
+              `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+          }
+        }
+      }
+    });
+
+  </script>
+</body>
+</html>

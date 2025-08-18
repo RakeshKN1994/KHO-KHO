@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="../Styles/masteroperator.css"/>
+    <link rel="stylesheet" href="../../Utils/Styles/common.css"/>
+	</head>
+  <body>
+    <div class="header-container">
+      <h1 id="title">MASTER CONTROL</h1>
+    </div>
+    <div class="container">
+      <div class="left-panel">
+        <h2 id="leftPanelTitle">MATCH SETUP</h2>
+        <div class="row">
+          <select id="stage">
+            <option value="">SELECT STAGE</option>
+          </select>
+          <select id="grouporpool">
+            <option value="">SELECT GROUP OR POOL</option>
+          </select>
+	      </div>
+        <div class="row">
+          <select id="timer">
+            <option value="">SELECT TIMER</option>
+          </select>
+          <select id="match">
+            <option value="">SELECT MATCH</option>
+          </select>
+        </div>
+        <div class="row">
+          <select id="tossWonBy">
+            <option value="">TOSS WON BY</option>
+          </select>
+          <select id="choice">
+            <option value="">SELECT CHOICE</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="nextButton" onclick="nextMatch()">NEXT MATCH</button>
+          <button id="startButton" onclick="startMatch()">START MATCH</button>
+        </div>
+      </div>
+      <div class="mid-panel">
+        <h2 id="midPanelTitle">TOURNAMENT TRACKER</h2>
+        <div class="row">
+          <button onclick="openWindow('../TournamentTracker/Pages/pointstable.html')">POINTS TABLE</button>
+          <button onclick="openWindow('../TournamentTracker/Pages/schedule.html')">SCHEDULE</button>
+          <button onclick="openWindow('../TournamentTracker/Pages/bracket.html')">BRACKET</button>
+          <button onclick="openWindow('../TournamentTracker/Pages/results.html')">RESULTS</button>
+        </div>
+      </div>
+      <div class="right-panel">
+        <h2 id="rightPanelTitle">GALLERY</h2>
+        <div class="row">
+          <button onclick="openWindow('../Gallery/Pages/slideshow.html')">SLIDE SHOW</button>
+          <button onclick="openWindow('../Gallery/Pages/compete.html')">COMPETE</button>
+          <button >NA</button>
+          <button onclick="openWindow('../Gallery/Pages/champions.html')">CHAMPIONS</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <button id="exitBtn">EXIT</button>
+    </div>
+    <script src="../../tournamentconfiguration.js"></script>
+    <script src="../Scripts/masteroperator.js"></script>
+  </body>
+</html>

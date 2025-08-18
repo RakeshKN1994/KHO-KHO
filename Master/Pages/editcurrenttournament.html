@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tournament Manager</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+.match-item, .team-item { padding: 8px; border: 1px solid #ccc; margin-bottom: 5px; display: flex; justify-content: space-between; }
+.delete-btn { background: #ef233c; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Tournament Manager</h1>
+<div>
+    <h3>Tournament Name:</h3>
+    <input type="text" id="tournamentName">
+    <label><input type="checkbox" id="knockoutsOnly"> Knockouts Only</label>
+</div>
+<div>
+    <h3>Group Name:</h3>
+    <input type="text" id="groupName">
+</div>
+<div>
+    <h3>Knockout Matches:</h3>
+    <div id="matches"></div>
+</div>
+<div>
+    <h3>Teams:</h3>
+    <div id="teamList"></div>
+</div>
+<div>
+    <h3>Fixtures:</h3>
+    <div id="fixtures"></div>
+</div>
+
+<script>
+const fs = require('fs');
+const path = '../tournamentconfiguration.js'; // ✅ Relative path
+
+let teams = [];
+let knockoutMatches = [];
+
+function generateFixtures() {
+    const fixturesDiv = document.getElementById('fixtures');
+    fixturesDiv.innerHTML = '';
+    if (teams.length < 2) return;
+    const groupName = document.getElementById('groupName').value.trim();
+    if (!groupName) return;
+    fixturesDiv.innerHTML = `<h4>Fixtures for ${groupName}</h4>`;
+    for (let i = 0; i < teams.length; i++) {
+        for (let j = i + 1; j < teams.length; j++) {
+            const fixtureDiv = document.createElement('div');
+            fixtureDiv.className = 'match-item';
+            fixtureDiv.textContent = `${teams[i]} vs ${teams[j]}`;
+            fixturesDiv.appendChild(fixtureDiv);
+        }
+    }
+}
+
+function loadTournamentFromFile() {
+    try {
+        const content = fs.readFileSync(path, 'utf-8');
+        const jsonContent = content.replace(/^const tournamentConfig\s*=\s*/, '').replace(/;$/, '');
+        const data = JSON.parse(jsonContent);
+
+        document.getElementById('tournamentName').value = data.tournamentName || '';
+        document.getElementById('knockoutsOnly').checked = data.knockoutsOnly || false;
+
+        knockoutMatches = data.knockoutMatches || [];
+        document.getElementById('matches').innerHTML = '';
+        knockoutMatches.forEach(match => {
+            const matchDiv = document.createElement('div');
+            matchDiv.className = 'match-item';
+            matchDiv.textContent = `Round ${match.round}: ${match.team1} vs ${match.team2}`;
+            document.getElementById('matches').appendChild(matchDiv);
+        });
+
+        document.getElementById('groupName').value = data.groupStage.groupName || '';
+        teams = data.groupStage.teams || [];
+        document.getElementById('teamList').innerHTML = '';
+        teams.forEach(team => {
+            const teamDiv = document.createElement('div');
+            teamDiv.className = 'team-item';
+            teamDiv.textContent = team;
+            document.getElementById('teamList').appendChild(teamDiv);
+        });
+
+        generateFixtures();
+        alert("Tournament loaded successfully!");
+    } catch (err) {
+        alert("Error loading tournament: " + err.message);
+    }
+}
+
+window.onload = loadTournamentFromFile;
+</script>
+</body>
+</html>

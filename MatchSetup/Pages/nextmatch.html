@@ -1,0 +1,94 @@
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Next Match</title>
+
+      <!-- CSS Links -->
+      <link rel="stylesheet" href="../../Utils/Styles/common.css" />
+      <link rel="stylesheet" href="../../Utils/Styles/animations.css" />
+      <link rel="stylesheet" href="../Styles/nextmatch.css" />
+    </head>
+
+    <body>
+      <!-- 🔹 Background Video -->
+      <video autoplay muted loop playsinline id="bgVideo">
+        <source src="../../Utils/Assets/Videos/nextmatchBG.mp4" type="video/mp4" />
+      </video>
+
+      <!-- 🔹 Background Music -->
+      <audio
+        id="bgMusic"
+        src="../../Utils/Assets/Sounds/IPLMusic.mp3"
+        autoplay
+        loop
+      ></audio>
+
+      <!-- 🔹 Match Info Overlay -->
+      <div id="matchInfoOverlay">
+        <!-- ✅ Title Section -->
+        <div class="nextMatch-header">
+          <h2 id="nextMatchTitle" class="nextMatch-title">NEXT MATCH</h2>
+          <h3 id="stage">STAGE</h3>
+        </div>
+
+        <!-- ✅ Teams Section -->
+        <div class="teams-section">
+          <!-- Team 1 -->
+          <div class="team-block">
+            <div class="shield-wrapper">
+              <img
+                src="../../Utils/Assets/Images/redshield.png"
+                class="team-shield animate-collision-left"
+                id="shieldLeft"
+                style="width: 350px;"
+              />
+              <span class="shield-text" id="shieldLeftText">KKC</span>
+            </div>
+            <div id="team1">TEAM A</div>
+          </div>
+          <!-- Team 2 -->
+          <div class="team-block">
+            <div class="shield-wrapper">
+              <img
+                src="../../Utils/Assets/Images/blueshield.png"
+                class="team-shield animate-collision-right"
+                id="shieldRight"
+                style="width: 350px; padding-left: 250px;"
+              />
+              <span class="shield-text" id="shieldRightText">KKC</span>
+            </div>
+            <div id="team2">TEAM B</div>
+          </div>
+        </div>
+
+        <!-- ✅ Coin Toss Section -->
+        <div class="toss-container">
+          <video id="coinTossVideo" autoplay muted loop playsinline>
+            <source src="../../Utils/Assets/Videos/cointoss.mp4" type="video/mp4" />
+          </video>
+          <div class="toss-text" id="tossText"></div>
+        </div>
+      </div>
+
+      <!-- 🔹 Squad Overlay -->
+      <div id="squadOverlay">
+        <!-- Team 1 Squad -->
+        <div class="team-squad" id="team1Squad">
+          <h2 id="squadteam1Name">TEAM A</h2>
+          <div class="squad-grid" id="squadteam1List"></div>
+        </div>
+
+        <!-- Team 2 Squad -->
+        <div class="team-squad" id="team2Squad">
+          <h2 id="squadteam2Name">TEAM B</h2>
+          <div class="squad-grid" id="squadteam2List"></div>
+        </div>
+      </div>
+
+      <!-- 🔹 JS Files -->
+      <script src="../../tournamentconfiguration.js"></script>
+      <script src="../Scripts/nextmatch.js"></script>
+    </body>
+  </html>

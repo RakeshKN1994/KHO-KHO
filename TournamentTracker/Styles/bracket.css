@@ -1,0 +1,129 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
+
+  /* Kho-Kho stadium background with soft overlay */
+  background:url("../../Utils/Assets/Images/bracketBG.jpg") center/cover no-repeat;
+  background-attachment: fixed;
+  color: white;
+}
+
+.bracket-container {
+  display: flex;
+  justify-content: center;
+  gap: 60vw; /* space between left and right columns */
+  margin-top: 4vh;
+  padding: 0 5vw; /* optional horizontal padding */
+  flex-wrap: wrap; /* allow wrapping on small screens */
+}
+
+.bracket-left-container,
+.bracket-right-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+/* Base button styles */
+button {
+  height: 7vh;
+  width: 15vw;
+  min-width: 150px;
+  max-width: 250px;
+  background: linear-gradient(to bottom, #08a2e4, #2fb2d2);
+  color: white;
+  font-size: 1.1vw;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  border-radius: 2vw;
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Yellow (semifinals) */
+button.advance-left,
+button.advance-right {
+  background: linear-gradient(to bottom, hsl(56, 87%, 40%), #c7d01d);
+  box-shadow: 0 0 10px rgba(234, 216, 55, 0.771);
+}
+
+/* Red (finals) */
+button.advance-further-left,
+button.advance-further-right {
+  background: linear-gradient(to bottom, #a23315, #9d4c29);
+  box-shadow: 0 0 10px rgba(255, 80, 30, 0.4);
+}
+
+/* === Sequential glowing animations === */
+@keyframes blueGlow {
+  0%, 33%, 100% { box-shadow: 0 0 10px rgba(0, 200, 255, 0.4); }
+  10%, 20% { box-shadow: 0 0 30px rgba(0, 220, 255, 1); }
+}
+
+@keyframes yellowGlow {
+  33%, 66% { box-shadow: 0 0 10px rgba(236, 222, 95, 0.84); }
+  43%, 53% { box-shadow: 0 0 30px rgba(255, 255, 100, 1); }
+}
+
+@keyframes redGlow {
+  66%, 100% { box-shadow: 0 0 10px rgba(255, 80, 30, 0.4); }
+  76%, 86% { box-shadow: 0 0 30px rgba(255, 100, 60, 1); }
+}
+
+/* Apply the animations */
+button {
+  animation: blueGlow 9s infinite ease-in-out;
+}
+button.advance-left,
+button.advance-right {
+  animation: yellowGlow 9s infinite ease-in-out;
+}
+button.advance-further-left,
+button.advance-further-right {
+  animation: redGlow 9s infinite ease-in-out;
+}
+
+.advance-left {
+  transform: translateX(16vw);
+}
+
+.advance-right {
+  transform: translateX(-16vw);
+}
+
+.advance-further-left {
+  transform: translateX(27vw);
+}
+
+.advance-further-right {
+  transform: translateX(-27vw);
+}
+
+#trophyContainer {
+  position: absolute;
+  top: 38%;
+  left: 43.5%;
+  z-index: 10;
+  cursor: pointer;
+  width: 15vw;
+  height: 15vw;
+  min-width: 100px;
+  min-height: 100px;
+}
+
+#trophy {
+  width: 100%;
+  height: auto;
+  animation: moveTrophy 5s ease-in-out infinite alternate;
+}
+
+#trophy.paused {
+  animation-play-state: paused;
+}
+

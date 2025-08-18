@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Tournament (with Knockout Fixtures)</title>
+<style>
+  :root {
+    --primary: #00c6ff;
+    --secondary: #0072ff;
+    --accent: #ffb703;
+    --success: #38b000;
+    --danger: #ef233c;
+    --bg-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    --panel-gradient: linear-gradient(145deg, #89f7fe, #66a6ff);
+  }
+
+  body {
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    background: radial-gradient(circle at top left, #001f54, #001233);
+    color: #fff;
+    padding: 30px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(255, 183, 3, 0.8);
+    margin-bottom: 28px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 22px;
+  }
+
+  .form-section {
+    background: var(--panel-gradient);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .form-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+  }
+
+  .form-section h3 {
+    color: #002855;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+  }
+
+  label {
+    font-weight: 700;
+    display: block;
+    margin-top: 10px;
+    color: #012a4a;
+    font-size: 0.95rem;
+  }
+
+  input[type="text"], select {
+    width: 100%;
+    padding: 9px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #edf6f9;
+    color: #023047;
+    font-weight: 700;
+    box-sizing: border-box;
+  }
+
+  input[type="text"]:focus, select:focus {
+    box-shadow: 0 0 6px var(--secondary);
+  }
+
+  .row-inline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+    align-items: center;
+  }
+
+  button {
+    background: var(--bg-gradient);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.14s, box-shadow 0.14s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,114,255,0.3);
+  }
+
+  .delete-btn {
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .item {
+    background: rgba(255,255,255,0.92);
+    color: #023047;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+  }
+
+  .fixture-title {
+    font-weight: bold;
+    color: #03045e;
+    margin-top: 10px;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+
+  #saveBtn {
+    display: block;
+    width: fit-content;
+    margin: 26px auto;
+    background: linear-gradient(90deg,#38b000,#70e000);
+    font-size: 1.05rem;
+    padding: 10px 26px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 800;
+  }
+
+  #saveBtn:hover {
+    box-shadow: 0 0 16px rgba(112,224,0,0.6);
+  }
+
+  h4 { color: #03045e; margin: 8px 0; }
+
+  /* ensure uniform spacing for all panels */
+  .form-section .panel-rows { display:flex; flex-direction:column; gap:14px; }
+
+  @media (max-width:700px) {
+    .row-inline { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<h1>🏆 Create Tournament</h1>
+
+<div class="container">
+
+  <!-- 🎯 COMBINED: Tournament Info + Add Stage -->
+  <div class="form-section">
+    <h3>📋 Tournament Info + Stages</h3>
+    <div class="panel-rows">
+
+      <!-- Tournament Name -->
+      <div>
+        <label for="tournamentName">Tournament Name:</label>
+        <input type="text" id="tournamentName" placeholder="Enter Tournament Name">
+      </div>
+
+      <!-- Knockouts Only -->
+      <div class="checkbox-row">
+        <input type="checkbox" id="knockoutsOnly" onchange="toggleGroupSection()">
+        <label for="knockoutsOnly" style="margin:0">Knockouts Only</label>
+      </div>
+
+      <!-- ADD STAGE (moved here + combined) -->
+      <div>
+        <label for="stageName">Add New Stage</label>
+        <input type="text" id="stageName" placeholder="e.g. QUARTER-FINAL">
+        <button onclick="addStage()">Add Stage</button>
+      </div>
+
+      <!-- Stages Display -->
+      <div id="stagesDisplay"></div>
+
+    </div>
+  </div>
+
+  <!-- 🤝 GROUP STAGE (moved up below combined panel) -->
+  <div id="groupSection" class="form-section">
+    <h3>🤝 Group Stage</h3>
+    <div class="panel-rows">
+
+      <div>
+        <label for="groupName">Group Name</label>
+        <input type="text" id="groupName" placeholder="e.g. GROUP A">
+
+        <label for="teamName">Team Name</label>
+        <input type="text" id="teamName" placeholder="Team Name">
+
+        <button onclick="addGroupTeam()">Add Team</button>
+      </div>
+
+      <div id="groupDisplay"></div>
+
+      <button onclick="generateAllGroupFixtures()">Generate Group Fixtures</button>
+
+    </div>
+  </div>
+
+  <!-- 🏅 POOLS -->
+  <div class="form-section">
+    <h3>🏅 Knockout Pools</h3>
+    <div class="panel-rows">
+
+      <div>
+        <label for="poolName">Pool Name</label>
+        <input type="text" id="poolName" placeholder="e.g. POOL A">
+
+        <label for="poolTeamName">Team Name</label>
+        <input type="text" id="poolTeamName" placeholder="Team Name">
+
+        <button onclick="addPoolTeam()">Add Team</button>
+      </div>
+
+      <div id="poolsDisplay"></div>
+
+    </div>
+  </div>
+
+  <!-- 🏆 KNOCKOUT FIXTURES -->
+  <div class="form-section">
+    <h3>🏆 Knockout Fixtures</h3>
+    <div class="panel-rows">
+
+      <div>
+        <label for="fixtureStage">Stage (choose from added stages)</label>
+        <select id="fixtureStage"></select>
+      </div>
+
+      <div>
+        <label for="fixturePool">Pool (choose existing pool)</label>
+        <select id="fixturePool" onchange="populatePoolTeamsForFixture()">
+          <option value="">-- No pools --</option>
+        </select>
+      </div>
+
+      <div class="row-inline">
+        <div>
+          <label for="fixtureTeam1">Team 1</label>
+          <select id="fixtureTeam1"></select>
+        </div>
+        <div>
+          <label for="fixtureTeam2">Team 2</label>
+          <select id="fixtureTeam2"></select>
+        </div>
+      </div>
+
+      <button onclick="addKnockoutFixture()">Add Fixture</button>
+
+      <div id="fixturesDisplay"></div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- SAVE BUTTON -->
+<button id="saveBtn" onclick="saveTournament()">💾 Save Tournament</button>
+
+<script>
+/* ======== Data stores ======== */
+let pools = {};    // { "POOL A": { TEAMS: [] }, ... }
+let groups = {};   // { "GROUP A": { TEAMS: [], GROUP_FIXTURES: [] } }
+let stages = ["GROUP", "QUARTER-FINAL", "SEMI-FINAL", "FINAL"];
+let knockoutFixtures = {}; // { "POOL A": [ { stage, team1, team2 }, ... ] }
+
+/* ======== Helpers ======== */
+const getInputValue = id => document.getElementById(id).value.trim().toUpperCase();
+const setSelectOptions = (selEl, arr, includeEmpty=true) => {
+  if (!selEl) return;
+  selEl.innerHTML = includeEmpty ? '<option value="">Select...</option>' : '';
+  arr.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v;
+    opt.textContent = v;
+    selEl.appendChild(opt);
+  });
+};
+
+/* ======== UI: Stages ======== */
+function renderStages() {
+  const container = document.getElementById('stagesDisplay');
+  container.innerHTML = '';
+  stages.forEach(stage => {
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.innerHTML = `
+      <span>${stage}</span>
+      <button class="delete-btn" onclick="deleteStage('${stage}')">Delete</button>
+    `;
+    container.appendChild(item);
+  });
+  populateFixtureStageDropdown();
+}
+
+function addStage() {
+  const name = getInputValue('stageName');
+  if (!name) return alert('Enter a stage name.');
+  if (stages.includes(name)) return alert('Stage already exists.');
+  stages.push(name);
+  document.getElementById('stageName').value = '';
+  renderStages();
+}
+
+function deleteStage(stage) {
+  stages = stages.filter(s => s !== stage);
+  renderStages();
+}
+
+/* ======== UI: Pools ======== */
+function addPoolTeam() {
+  const poolName = getInputValue('poolName');
+  const teamName = getInputValue('poolTeamName');
+  if (!poolName || !teamName) {
+    alert('Enter pool name and team name.');
+    return;
+  }
+  if (!pools[poolName]) pools[poolName] = { TEAMS: [] };
+  if (!pools[poolName].TEAMS.includes(teamName)) {
+    pools[poolName].TEAMS.push(teamName);
+  } else {
+    alert('Team already exists in pool.');
+  }
+  document.getElementById('poolTeamName').value = '';
+  renderPools();
+  populateFixturePoolDropdown();
+}
+
+function renderPools() {
+  const container = document.getElementById('poolsDisplay');
+  container.innerHTML = '';
+  for (const pool in pools) {
+    const sec = document.createElement('div');
+    sec.innerHTML = `<h4>${pool}</h4>`;
+    pools[pool].TEAMS.forEach(team => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <span>${team}</span>
+        <button class="delete-btn" onclick="deletePoolTeam('${pool}','${team}')">Delete</button>
+      `;
+      sec.appendChild(div);
+    });
+    container.appendChild(sec);
+  }
+  populateFixturePoolDropdown();
+}
+
+function deletePoolTeam(pool, team) {
+  if (!pools[pool]) return;
+  pools[pool].TEAMS = pools[pool].TEAMS.filter(t => t !== team);
+  if (pools[pool].TEAMS.length === 0) delete pools[pool];
+  renderPools();
+  // remove fixtures referencing this team
+  if (knockoutFixtures[pool]) {
+    knockoutFixtures[pool] = knockoutFixtures[pool].filter(f => f.team1 !== team && f.team2 !== team);
+    if (knockoutFixtures[pool].length === 0) delete knockoutFixtures[pool];
+  }
+  renderKnockoutFixtures();
+}
+
+/* ======== UI: Groups ======== */
+function addGroupTeam() {
+  const groupName = getInputValue('groupName');
+  const teamName = getInputValue('teamName');
+  if (!groupName || !teamName) return alert('Enter group name and team name.');
+  if (!groups[groupName]) groups[groupName] = { TEAMS: [], GROUP_FIXTURES: [] };
+  if (!groups[groupName].TEAMS.includes(teamName)) groups[groupName].TEAMS.push(teamName);
+  document.getElementById('teamName').value = '';
+  renderGroups();
+}
+
+function renderGroups() {
+  const display = document.getElementById('groupDisplay');
+  display.innerHTML = '';
+  for (const group in groups) {
+    const sec = document.createElement('div');
+    sec.innerHTML = `<h4>${group}</h4>`;
+    groups[group].TEAMS.forEach(team => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <span>${team}</span>
+        <button class="delete-btn" onclick="deleteGroupTeam('${group}','${team}')">Delete</button>
+      `;
+      sec.appendChild(div);
+    });
+    if (groups[group].GROUP_FIXTURES && groups[group].GROUP_FIXTURES.length > 0) {
+      sec.innerHTML += `<div class="fixture-title">Fixtures:</div>`;
+      groups[group].GROUP_FIXTURES.forEach((f, i) => {
+        const fix = document.createElement('div');
+        fix.className = 'item';
+        fix.innerHTML = `
+          <span>${f.team1} vs ${f.team2}</span>
+          <button class="delete-btn" onclick="deleteGroupFixture('${group}',${i})">Delete</button>
+        `;
+        sec.appendChild(fix);
+      });
+    }
+    display.appendChild(sec);
+  }
+}
+
+function deleteGroupTeam(group, team) {
+  if (!groups[group]) return;
+  groups[group].TEAMS = groups[group].TEAMS.filter(t => t !== team);
+  if (groups[group].TEAMS.length === 0) delete groups[group];
+  renderGroups();
+}
+
+function deleteGroupFixture(group, idx) {
+  if (!groups[group]) return;
+  groups[group].GROUP_FIXTURES.splice(idx, 1);
+  renderGroups();
+}
+
+function generateAllGroupFixtures() {
+  for (const group in groups) {
+    const teams = groups[group].TEAMS;
+    const fixtures = [];
+    for (let i = 0; i < teams.length; i++) {
+      for (let j = i + 1; j < teams.length; j++) {
+        fixtures.push({ stage: "GROUP", team1: teams[i], team2: teams[j] });
+      }
+    }
+    groups[group].GROUP_FIXTURES = fixtures;
+  }
+  renderGroups();
+}
+
+/* ======== Knockout Fixtures: population and CRUD ======== */
+function populateFixtureStageDropdown() {
+  const sel = document.getElementById('fixtureStage');
+  sel.innerHTML = '';
+  stages.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s;
+    opt.textContent = s;
+    sel.appendChild(opt);
+  });
+}
+
+function populateFixturePoolDropdown() {
+  const sel = document.getElementById('fixturePool');
+  sel.innerHTML = '';
+  const keys = Object.keys(pools);
+  if (keys.length === 0) {
+    sel.innerHTML = '<option value="">-- No pools available --</option>';
+    populatePoolTeamsForFixture(); // clear team selects
+    return;
+  }
+  keys.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    opt.textContent = p;
+    sel.appendChild(opt);
+  });
+  // trigger population of teams
+  populatePoolTeamsForFixture();
+}
+
+function populatePoolTeamsForFixture() {
+  const pool = document.getElementById('fixturePool').value;
+  const t1 = document.getElementById('fixtureTeam1');
+  const t2 = document.getElementById('fixtureTeam2');
+  t1.innerHTML = '';
+  t2.innerHTML = '';
+  if (!pool || !pools[pool] || !pools[pool].TEAMS.length) {
+    // show placeholder
+    t1.innerHTML = '<option value="">-- No teams --</option>';
+    t2.innerHTML = '<option value="">-- No teams --</option>';
+    return;
+  }
+  pools[pool].TEAMS.forEach(team => {
+    const optA = document.createElement('option');
+    optA.value = team; optA.textContent = team;
+    const optB = optA.cloneNode(true);
+    t1.appendChild(optA);
+    t2.appendChild(optB);
+  });
+}
+
+function addKnockoutFixture() {
+  const stage = document.getElementById('fixtureStage').value;
+  const pool = document.getElementById('fixturePool').value;
+  const team1 = document.getElementById('fixtureTeam1').value;
+  const team2 = document.getElementById('fixtureTeam2').value;
+
+  if (!stage || !pool || !team1 || !team2) {
+    alert('Please fill all fixture fields.');
+    return;
+  }
+  if (!pools[pool]) {
+    alert(`Pool '${pool}' does not exist.`);
+    return;
+  }
+  if (!pools[pool].TEAMS.includes(team1) || !pools[pool].TEAMS.includes(team2)) {
+    alert('Both teams must belong to the selected pool.');
+    return;
+  }
+  if (team1 === team2) {
+    alert('A team cannot play against itself.');
+    return;
+  }
+
+  if (!knockoutFixtures[pool]) knockoutFixtures[pool] = [];
+
+  // prevent duplicates (A vs B or B vs A)
+  const exists = knockoutFixtures[pool].some(f =>
+    (f.team1 === team1 && f.team2 === team2 && f.stage === stage) ||
+    (f.team1 === team2 && f.team2 === team1 && f.stage === stage)
+  );
+  if (exists) {
+    alert('This fixture already exists for this pool/stage.');
+    return;
+  }
+
+  knockoutFixtures[pool].push({ stage, team1, team2 });
+  renderKnockoutFixtures();
+}
+
+function renderKnockoutFixtures() {
+  const disp = document.getElementById('fixturesDisplay');
+  disp.innerHTML = '';
+  const poolsList = Object.keys(knockoutFixtures);
+  if (poolsList.length === 0) {
+    disp.innerHTML = '<div style="opacity:0.85">No knockout fixtures added yet.</div>';
+    return;
+  }
+  poolsList.forEach(pool => {
+    const sec = document.createElement('div');
+    sec.innerHTML = `<h4>${pool}</h4>`;
+    knockoutFixtures[pool].forEach((f, i) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <span>${f.stage} — ${f.team1} vs ${f.team2}</span>
+        <div>
+          <button class="delete-btn" onclick="deleteKnockoutFixture('${pool}', ${i})">Delete</button>
+        </div>
+      `;
+      sec.appendChild(div);
+    });
+    disp.appendChild(sec);
+  });
+}
+
+function deleteKnockoutFixture(pool, idx) {
+  if (!knockoutFixtures[pool]) return;
+  knockoutFixtures[pool].splice(idx, 1);
+  if (knockoutFixtures[pool].length === 0) delete knockoutFixtures[pool];
+  renderKnockoutFixtures();
+}
+
+/* ======== Save ======== */
+function saveTournament() {
+  const data = {
+    currentLanguage: "en",
+    tournamentName: getInputValue('tournamentName') || "UNKNOWN TOURNAMENT",
+    knockoutsOnly: document.getElementById('knockoutsOnly').checked,
+    stages,
+    pools,
+    groups: document.getElementById('knockoutsOnly').checked ? {} : groups,
+    knockoutFixtures
+  };
+  console.log("💾 Saving Tournament:", data);
+
+  if (window.electronAPI?.writeTournamentConfiguration) {
+    window.electronAPI.writeTournamentConfiguration(data).then(response => {
+      alert(response.success ? "Tournament saved successfully!" : "Error: " + response.error);
+    });
+  } else {
+    // fallback: store in localStorage and notify
+    localStorage.setItem('tournamentConfig', JSON.stringify(data));
+    alert("Tournament data saved to localStorage (demo): Open console for details.");
+  }
+}
+
+function toggleGroupSection() {
+  const knockoutOnly = document.getElementById("knockoutsOnly").checked;
+  const groupSection = document.getElementById("groupSection");
+  const poolSection  = document.getElementById("poolSection");
+
+  if (knockoutOnly) {
+    groupSection.style.display = "none";
+    poolSection.style.display  = "block"; // show pools only
+  } else {
+    groupSection.style.display = "block"; // show groups
+    poolSection.style.display  = "block"; // show pools too
+  }
+}
+
+/* ======== Initialization ======== */
+function initPage() {
+  renderStages();
+  renderPools();
+  renderGroups();
+  populateFixtureStageDropdown();
+  populateFixturePoolDropdown();
+  renderKnockoutFixtures();
+}
+
+/* call init */
+initPage();
+</script>
+</body>
+</html>

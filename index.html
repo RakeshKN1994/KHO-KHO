@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tournament Creator</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #0885d3;
+      font-family: "Segoe UI", sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100vh;
+      padding-top: 40px;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px #0099ff;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .sports-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .sport-card {
+      width: 180px;
+      height: 180px;
+      background: rgba(30, 30, 30, 0.7);
+      border-radius: 20px;
+      border: 2px solid #0099ff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sport-card:hover {
+      transform: scale(1.05);
+      border-color: #00ffff;
+      box-shadow: 0 0 14px #00ffff;
+    }
+
+    .sport-icon {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 12px;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .action-btn {
+      font-size: 1.2rem;
+      padding: 14px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      background: #0099ff;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .action-btn:hover {
+      background: #00ccff;
+      box-shadow: 0 0 10px #00ccff;
+    }
+
+    .secondary {
+      background: #444;
+    }
+
+    .secondary:hover {
+      background: #666;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+
+    <h1 class="title">WELCOME TO TOURNAMENT CREATOR</h1>
+
+    <h2 class="subtitle">CHOOSE YOUR SPORT</h2>
+
+    <div class="sports-container">
+      <div class="sport-card" id="khoKhoBtn">
+        <!-- Replace image if you have asset -->
+        <span>KHO-KHO</span>
+      </div>
+    </div>
+
+    <!-- Shown only after KHO KHO click -->
+    <div id="actionButtons" class="actions hidden">
+      <button id="createTournamentBtn" class="action-btn">CREATE TOURNAMENT</button>
+      <button id="masterOperatorBtn" class="action-btn secondary">EXECUTE TOURNAMENT</button>
+    </div>
+  </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const khoKhoBtn = document.getElementById("khoKhoBtn");
+  const actionButtons = document.getElementById("actionButtons");
+
+  const createTournamentBtn = document.getElementById("createTournamentBtn");
+  const masterOperatorBtn = document.getElementById("masterOperatorBtn");
+
+  // Reveal buttons when KHO-KHO is clicked
+  khoKhoBtn.addEventListener("click", () => {
+    actionButtons.classList.remove("hidden");
+  });
+
+  // Open Create Tournament window
+  createTournamentBtn.addEventListener("click", () => {
+    window.electronAPI.openCreateTournament();
+  });
+
+  // Open Master Operator window
+  masterOperatorBtn.addEventListener("click", () => {
+    window.electronAPI.openMasterOperator();
+  });
+});
+</script>
+
+
+</body>
+</html>

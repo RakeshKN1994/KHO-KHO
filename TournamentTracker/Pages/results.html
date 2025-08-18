@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Match Summaries</title>
+  <style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #013a63, #001d3d);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.resultsTitle {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.container {
+  width: 95%;
+  max-width: 1200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 3rem;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tournament-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.stage {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #a2d2ff;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.match {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.team {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.team h2 {
+  margin: 0.5rem 0 1rem;
+  font-size: 2rem;
+  color: #ffcc70;
+}
+
+.score-line {
+  margin: 0.5rem 0;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.match-info {
+  margin-top: 1.5rem;
+  line-height: 2rem;
+  font-size: 1.2rem;
+}
+
+.winner {
+  margin-top: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #80ed99;
+}
+
+.extra-details {
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
+  color: #cce5ff;
+  line-height: 1.6rem;
+}
+
+.nav-hint {
+  margin-top: 1.2rem;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+  </style>
+</head>
+<body>
+  <div class="results-header">
+    <h1 class="results-title" id="resultsTitle">RESULTS</h1>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <div class="title-block">
+        <div class="tournament-title" id="tournamentTitle"></div>
+        <div class="stage" id="stageName"></div>
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="team" id="team1">
+        <h2></h2>
+        <div class="score-line" id="t1-in1"></div>
+        <div class="score-line" id="t1-in2"></div>
+        <div class="score-line" id="t1-total"></div>
+      </div>
+      <div class="team" id="team2">
+        <h2></h2>
+        <div class="score-line" id="t2-in1"></div>
+        <div class="score-line" id="t2-in2"></div>
+        <div class="score-line" id="t2-total"></div>
+      </div>
+    </div>
+
+    <div class="match-info" id="matchInfo"></div>
+    <div class="winner" id="winnerText"></div>
+    <div class="extra-details" id="extraDetails"></div>
+  </div>
+  <script src="../../tournamentconfiguration.js"></script>
+  <script>
+    const matchResults = JSON.parse(localStorage.getItem("matchResults")) || [];
+    let currentIndex = 0;
+
+    const el = {
+      results: document.getElementById("resultsTitle"),
+      title: document.getElementById("tournamentTitle"),
+      stage: document.getElementById("stageName"),
+      team1: document.getElementById("team1").querySelector("h2"),
+      team2: document.getElementById("team2").querySelector("h2"),
+      t1in1: document.getElementById("t1-in1"),
+      t1in2: document.getElementById("t1-in2"),
+      t1tot: document.getElementById("t1-total"),
+      t2in1: document.getElementById("t2-in1"),
+      t2in2: document.getElementById("t2-in2"),
+      t2tot: document.getElementById("t2-total"),
+      info: document.getElementById("matchInfo"),
+      winner: document.getElementById("winnerText"),
+      extra: document.getElementById("extraDetails"),
+    };
+
+    function renderMatch(i) {
+      const match = matchResults[i];
+      if (!match) return;
+
+      const t1s = JSON.parse(match.scoreteam1 || "{}");
+      const t2s = JSON.parse(match.scoreteam2 || "{}");
+
+      el.results.textContent = "RESULTS";
+      el.title.textContent = tournamentConfig.tournamentName || "Tournament Name";
+      el.stage.textContent = match.stage || "Stage";
+
+      el.team1.textContent = match.team1;
+      el.team2.textContent = match.team2;
+
+      el.t1in1.textContent = `Innings 1: ${t1s.innings1 ?? "-"}`;
+      el.t1in2.textContent = `Innings 2: ${t1s.innings2 ?? "-"}`;
+      el.t1tot.textContent = `Total: ${t1s.total ?? "-"}`;
+
+      el.t2in1.textContent = `Innings 1: ${t2s.innings1 ?? "-"}`;
+      el.t2in2.textContent = `Innings 2: ${t2s.innings2 ?? "-"}`;
+      el.t2tot.textContent = `Total: ${t2s.total ?? "-"}`;
+
+      const tossWinner = match.tossWinner ? `Toss Won By: ${match.tossWinner}` : "";
+      const choice = match.choice ? `<br>Choice: ${match.choice}` : "";
+      el.info.innerHTML = tossWinner + choice;
+
+      if (match.winner && match.winner !== "TIE") {
+        const margin = match.margin ? ` (${match.margin})` : "";
+        el.winner.textContent = `🏆 Match Won By ${match.winner}${margin}`;
+      } else {
+        el.winner.textContent = "Match Tied";
+      }
+    }
+
+    function nextMatch() {
+      currentIndex = (currentIndex + 1) % matchResults.length;
+      renderMatch(currentIndex);
+    }
+
+    function prevMatch() {
+      currentIndex = (currentIndex - 1 + matchResults.length) % matchResults.length;
+      renderMatch(currentIndex);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextMatch();
+      else if (e.key === "ArrowLeft") prevMatch();
+      else if (e.key === "Escape") window.close();
+    });
+
+    renderMatch(currentIndex);
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tournament Schedule</title>
+  <style>
+    body {
+      background: #001f3f;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .stage-block {
+      margin-bottom: 40px;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+
+    .stage-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #00eaff;
+    }
+
+    .sub-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-top: 25px;
+      color: #ffd966;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th, table td {
+      padding: 10px;
+      border-bottom: 1px solid #666;
+    }
+
+    .completed {
+      background: rgba(255, 0, 0, 0.2);
+      color: #ff4c4c;
+      font-weight: bold;
+    }
+
+    .result-text {
+      color: #ff4c4c;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📅 Tournament Schedule</h1>
+
+  <div id="scheduleContainer"></div>
+
+  <script src="../../tournamentconfiguration.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const scheduleContainer = document.getElementById("scheduleContainer");
+
+      const matchResults = JSON.parse(localStorage.getItem("matchResults") || "[]");
+
+      function findResult(team1, team2, stage, groupOrPool) {
+        const stageKey = `${stage} - ${groupOrPool}`;
+
+        return matchResults.find(m =>
+          m.stage === stageKey &&
+          ((m.team1 === team1 && m.team2 === team2) ||
+           (m.team1 === team2 && m.team2 === team1))
+        );
+      }
+
+      function createFixtureRow(match, stage, groupKey) {
+        const result = findResult(match.team1, match.team2, stage, groupKey);
+
+        const tr = document.createElement("tr");
+
+        if (result) tr.classList.add("completed");
+
+        const scoreText = result
+          ? `Result: ${result.winner} | ${result.team1}: ${JSON.parse(result.scoreteam1).total} - ${result.team2}: ${JSON.parse(result.scoreteam2).total}`
+          : "Upcoming";
+
+        tr.innerHTML = `
+          <td>${match.team1}</td>
+          <td>vs</td>
+          <td>${match.team2}</td>
+          <td class="result-text">${scoreText}</td>
+        `;
+
+        return tr;
+      }
+
+      function renderSchedule() {
+        scheduleContainer.innerHTML = "";
+
+        // --- GROUPS first ---
+        if (tournamentConfig.groups) {
+          Object.keys(tournamentConfig.groups).forEach(groupKey => {
+            const groupData = tournamentConfig.groups[groupKey];
+
+            const block = document.createElement("div");
+            block.className = "stage-block";
+
+            block.innerHTML = `
+              <div class="stage-title">GROUP STAGE</div>
+              <div class="sub-title">${groupKey}</div>
+            `;
+
+            const table = document.createElement("table");
+            groupData.GROUP_FIXTURES.forEach(match => {
+              table.appendChild(createFixtureRow(match, "GROUP", groupKey));
+            });
+
+            block.appendChild(table);
+            scheduleContainer.appendChild(block);
+          });
+        }
+
+        // --- KNOCKOUT STAGES ---
+        Object.keys(tournamentConfig.knockoutFixtures).forEach(poolName => {
+          const fixtures = tournamentConfig.knockoutFixtures[poolName];
+
+          const block = document.createElement("div");
+          block.className = "stage-block";
+
+          block.innerHTML = `
+            <div class="stage-title">KNOCKOUT STAGE</div>
+            <div class="sub-title">${poolName}</div>
+          `;
+
+          const table = document.createElement("table");
+
+          fixtures.forEach(match => {
+            table.appendChild(createFixtureRow(match, match.stage, poolName));
+          });
+
+          block.appendChild(table);
+          scheduleContainer.appendChild(block);
+        });
+      }
+
+      renderSchedule();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        window.electronAPI.closeWindow();
+      }
+    });
+  </script>
+
+</body>
+</html>

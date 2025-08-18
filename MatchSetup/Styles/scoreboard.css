@@ -1,0 +1,296 @@
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+
+  background: url('../../Utils/Assets/Images/scoreboardBG.jpg') no-repeat center center fixed;
+  background-size: cover;   /* makes sure the image covers entire screen */
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Scoreboard Container */
+.scoreboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;           /* not full screen */
+  margin: 0.2vh auto;     /* gap top/bottom + left/right auto */
+  border-radius: 20px;
+  padding: 1vh 2vw;     /* keep content inside away from edges */
+}
+.vs-text {
+  font-size: clamp(20px, 2.5vw, 40px);
+  font-weight: bold;
+  color: #e6a522;
+}
+
+#countdownVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain; /* keeps aspect ratio, no crop */
+  background: black;   /* prevents gaps around video */
+  z-index: 9999;       /* above everything */
+  display: none;       /* hidden until triggered */
+}
+
+.team-names {
+  display: flex;
+  width: 100%;
+  margin: 1 auto;
+  padding: 1vh 2vw;
+  gap: 0;                        /* no huge gap, let divider handle separation */
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;              /* ensures divider stays inside */
+  position: relative;
+  background: linear-gradient(
+    to right,
+    #42d9b3 0%,
+    #0c022a 50%,
+    #0c022a 50%,
+    #42d9b3 100%
+  );
+}
+
+/* Divider */
+.team-names::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background: #0d0d0d;            /* contrast color */
+  border-radius: 2px;
+}
+
+/* Team Names */
+.team-name1,
+.team-name2 {
+  flex: 1;                        /* each takes half */
+  text-align: center;
+  font-size: clamp(30px, 3vw, 60px);
+  font-weight: bold;
+  padding: 1vh 1vw;
+}
+
+.team-roles {
+  display: flex;
+  justify-content: center;   /* put them together */
+  gap: 45vw;
+  width: 100%;
+  padding: 1vh 2vw;
+  box-sizing: border-box;
+  margin-top: 10px;
+  font-size: 40px;
+}
+
+.role1,
+.role2 {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: #e6a522 2px solid;
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-weight: bold;
+}
+
+/* Break Label */
+#breakLabel {
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: bold;
+  color: #ff9800;
+  text-align: center;
+  width: 200px;
+}
+
+.attack {
+  color: red;
+  font-weight: bold;
+}
+
+.defence {
+  color: rgb(76, 219, 76);
+  font-weight: bold;
+}
+
+/* Score */
+.score {
+  font-size: clamp(200px, 20vw, 200px);
+  font-weight: bold;
+  color: white;
+  margin: 2vh 0 4vh;
+  user-select: none;
+}
+
+/* Timer Section */
+.timer-container {
+  flex: 0.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 5vw;
+}
+
+.stage {
+  display: inline-block;
+  border-radius: 12px;
+  max-width: 400px;
+  padding: 0.5vh 1vw;
+  font-weight: bold;
+  font-size: clamp(20px, 2.5vw, 32px);
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(135deg, #44e2d7, #229d90);
+  margin-top: 5px;
+}
+
+#turnLabel {
+  display: inline-block;
+  max-width: 400px;
+  padding: 0.5vh 1vw;
+  font-weight: bold;
+  font-size: clamp(20px, 2.5vw, 30px);
+  border-radius: 30px;
+  color:#fff;
+  background: linear-gradient(135deg, #3fcece, #229d90);
+  text-align: center;
+  white-space: nowrap;
+  margin-top: 10px;
+}
+
+.timer {
+  font-size: clamp(60px, 12vw, 160px);
+  color: #e6a522;
+  width: 5ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  display: inline-block;
+  letter-spacing: 0.05ch; /* optional: fine-tune spacing */
+}
+
+/* Overlay */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 31, 63, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#overlay.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+#overlay-text {
+  color: #ff9800;
+  font-size: clamp(35px, 6vw, 100px); /* reduced from clamp(50px, 10vw, 150px) */
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 2rem;
+  animation: zoomIn 0.6s ease-out;
+  white-space: pre-line; /* preserves line breaks for summaries */
+}
+
+.score-timer-wrapper {
+  display: flex;
+  justify-content: center;   /* put them together in the middle */
+  gap: 20vw;                 /* reduce gap between them */
+  width: 100%;
+  margin-top: 2vh;
+}
+
+.score-container1,
+.score-container2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 14px;
+  padding: 1vh 1vw;
+  width: 250px;   /* adjust as needed */
+  height: 250px;  /* adjust as needed */
+  margin-top: 10px;
+  background: linear-gradient(
+    #42d9b3 50%,
+    #0c022a 100%
+  );
+  border: #429ad9 2px solid;
+}
+
+/* --- Innings Container --- */
+.innings-container {
+  position: absolute;
+  bottom: 30px; /* near bottom of screen */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+  gap: 45%;
+}
+
+/* --- Common Box Styling --- */
+.innings-box1,
+.innings-box2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 12px 18px;
+  width: 200px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+/* --- Rows (Innings Buttons + Scores) --- */
+.innings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+  width: 100%;
+}
+
+/* --- Buttons --- */
+.innings-btn {
+  flex-grow: 1;
+  background: rgba(0, 200, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* --- Score Numbers --- */
+.innings-score {
+  color: #00e6ff;
+  font-weight: bold;
+  font-size: 1.2rem;
+  min-width: 30px;
+  text-align: center;
+}

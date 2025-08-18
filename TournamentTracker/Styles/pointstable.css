@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
+
+  /* Kho-Kho stadium background with soft overlay */
+  background:url("../../Utils/Assets/Images/lightthemeBG.jpg") center/cover no-repeat;
+  background-attachment: fixed;
+  color: white;
+}
+
+#pointsTableTitle {
+  display: inline-block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fafcfc;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  user-select: none;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 30px;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px solid #00b4d8;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, #222e94, #493ba7);
+}
+
+.container {
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: auto;
+  padding: 1rem;
+}
+
+.tables-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 3rem;
+  row-gap: 1rem;
+}
+
+.table-container {
+  text-align: center;
+}
+
+.table-container h2 {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.1rem; /* reduced from 1rem to 0.3rem */
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #e4e1da;
+  background: linear-gradient(to bottom, #222e94, #493ba7);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px rgba(255, 255, 255, 0.6),
+    inset 0 -2px rgba(0,0,0,0.2),
+    0 3px 6px rgba(0,0,0,0.2);
+  text-shadow: 1px 1px rgba(255,255,255,0.5);
+}
+
+/* Table Styles */
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.08); /* subtle lift effect */
+  border-radius: 12px;
+  backdrop-filter: brightness(1.1); /* makes overall content a bit brighter */
+}
+
+/* Remove all borders from th and td */
+th, td {
+  padding: 0.4rem;
+  text-align: center;
+  border: none;
+  color: #ffffff; /* full bright white text */
+  text-shadow: 0 0 4px rgba(255,255,255,0.4); /* glowing clarity */
+}
+
+/* Keep rounded corners on headers */
+th {
+  background: linear-gradient(to bottom, #00bcd4, #0097a7);
+  color: #fff;
+  font-weight: 700;
+  box-shadow:
+    inset 0 2px rgba(255, 255, 255, 0.4),
+    inset 0 -2px rgba(0,0,0,0.2);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* Rounded corners on first and last cells of each row */
+tbody tr td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+tbody tr td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Top 2 rows - bright blue gradient */
+tbody tr:nth-child(-n+2) td {
+  background: linear-gradient(to bottom, #2e6ff1, #388bff);
+  box-shadow: inset 0 1px rgba(255,255,255,0.3);
+  color: #fffdf8; /* bright text */
+  font-weight: 600;
+}
+
+/* Last 2 rows - slightly darker blue tone */
+tbody tr:nth-last-child(-n+2) td {
+  background: linear-gradient(to bottom, #255cc9, #3c7ee0);
+  box-shadow: inset 0 1px rgba(255,255,255,0.25);
+  color: #fff8f8;
+  font-weight: 600;
+}
+
+/* Stronger highlight for latest row */
+tr.highlight-latest {
+  outline: 3px solid gold;
+  border-radius: 12px;
+}
+

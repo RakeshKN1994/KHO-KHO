@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kho-Kho Scoreboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../../Utils/Styles/common.css" />
+  <link rel="stylesheet" href="../Styles/scoreboard.css" />
+</head>
+<body>
+  <div class="header-container">
+    <h1 id="tournamentTitle">DITRICT LEVEL KHO-KHO TOURNAMENT, GURUSIDDAPURA </h1>
+  </div>
+  <div class="scoreboard">
+    <div class="stage" id="stageLabel">GROUP A</div>
+    <div class="team-roles">
+      <div class="role1">ATTACK</div>
+      <div class="role2">DEFENCE</div>
+    </div>
+    <div class="team-names">
+      <div class="team-name1" id="teamName1">TEAM 1</div>
+      <div class="vs-text">VS</div>
+      <div class="team-name2" id="teamName2">TEAM 2</div>
+    </div>
+    <div class="score-timer-wrapper">
+      <div class="score-container1" id="scorecontainer1">
+        <div class="score" id="scoreteam1">0</div>
+      </div>
+      <div class="timer-container">
+        <div id="turnLabel">TURN 1</div>
+        <div id="breakLabel"></div>
+        <div class="timer" contenteditable="true" id="timer">09:00</div>
+      </div>
+      <div class="score-container2" id="scorecontainer2">
+        <div class="score" id="scoreteam2">0</div>
+      </div>
+    </div>
+  </div>
+  <div class="innings-container">
+    <div class="innings-box1" id="inningsteam1">
+      <div class="innings-row">
+        <button class="innings-btn" data-team="team1" data-innings="1">INNINGS 1</button>
+        <span id="innings1team1" class="innings-score">0</span>
+      </div>
+      <div class="innings-row">
+        <button class="innings-btn" data-team="team1" data-innings="2">INNINGS 2</button>
+        <span id="innings2team1" class="innings-score">0</span>
+      </div>
+    </div>
+    <div class="innings-box2" id="inningsteam2">
+      <div class="innings-row">
+        <button class="innings-btn" data-team="team2" data-innings="1">INNINGS 1</button>
+        <span id="innings1team2" class="innings-score">0</span>
+      </div>
+      <div class="innings-row">
+        <button class="innings-btn" data-team="team2" data-innings="2">INNINGS 2</button>
+        <span id="innings2team2" class="innings-score">0</span>
+      </div>
+    </div>
+  </div>
+  <div id="overlay">
+    <div id="overlay-text">TIME UP</div>
+  </div>
+  <video id="countdownVideo" style="display:none;" preload="auto">
+    <source src="../../Utils/Assets/Videos/countdown321.mp4" type="video/mp4">
+  </video>
+  <script src="../../tournamentconfiguration.js"></script>
+  <script src="../../Utils/Scripts/common.js"></script>
+  <script src="../Scripts/scoreboard.js"></script>
+</body>
+</html>

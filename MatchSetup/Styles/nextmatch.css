@@ -1,0 +1,345 @@
+/* --- Global Layout --- */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: black;
+  color: white;
+}
+
+/* --- Background Video --- */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(1);
+}
+
+/* --- Match Overlay --- */
+#matchInfoOverlay {
+  margin-top: 0.2vh;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* --- Header Section --- */
+.nextMatch-header {
+  margin-top: 5vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.nextMatch-title {
+  color: #31ced1;
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+#stage {
+  font-size: 1.5rem;
+  color: #ffda79;
+  margin: 0;
+  border: #00ffff 2px solid;
+  border-radius: 10px;
+  padding: 10px 10px;
+  background-color: rgb(41, 47, 45);
+}
+
+/* --- Teams Section --- */
+.teams-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 0.1rem;
+  flex-wrap: wrap;
+  z-index: 2;
+  left: 10px;
+}
+
+.team-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Shield Wrapper --- */
+.shield-wrapper {
+  position: relative;
+  display: inline-block;
+  animation: collide 0.5s ease-in-out, pulse 2s infinite;
+}
+
+/* --- Team Shield Image --- */
+.team-shield {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+}
+
+/* --- Shield Text Inside the Shield --- */
+/* --- Shield Text Inside the Shield --- */
+.shield-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Perfect centering */
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+  letter-spacing: 3px;
+  pointer-events: none; /* text won’t block clicks */
+  white-space: nowrap;
+  text-align: center;
+  width: 100%;
+}
+
+/* Remove manual misalignment */
+#shieldRightText {
+  transform: translate(-28%, -50%);
+}
+
+#team1,
+#team2 {
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding: 15px;
+  border-radius: 15px;
+  border: #ffcc00 2px solid;
+  width: 350px;   /* ✅ Fixed width */
+  height: 60px;   /* ✅ Fixed height */
+  display: flex;  /* ✅ Center text inside */
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+#team1 {
+  background-color: red;
+}
+
+#team2 {
+  background-color: blue;
+  transform: translate(40%, -1%);
+}
+
+/* --- Toss Section --- */
+.toss-container {
+  display: flex;
+  align-items: center;
+  margin-top: 5rem;
+  z-index: 2;
+  border-radius: 20px;
+}
+
+#coinTossVideo {
+  width: 120px;
+  border-radius: 8px;
+}
+
+#tossText {
+  color: white;
+  font-size: 2rem;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.highlight-team {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+.highlight-choice {
+  color: #00ffff;
+  font-weight: bold;
+}
+
+/* --- Squad Overlay --- */
+#squadOverlay {
+  position: fixed;                 /* FULLSCREEN */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  gap: 2rem;
+  padding: 2rem;
+
+  background: rgba(0, 0, 0, 0.72); /* Dim background */
+  backdrop-filter: blur(4px);      /* Optional highlight */
+
+  border-radius: 0;
+
+  opacity: 0;                      /* Start hidden */
+  pointer-events: none;            /* Disable clicks while hidden */
+  transition: opacity 1.2s ease-in-out;
+
+  z-index: 9999;                   /* On top of everything */
+}
+
+
+/* --- Team Section --- */
+.team-squad {
+  flex: 1 1 100%;
+  border-radius: 20px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-squad h2 {
+  color: #ffcc00;
+  text-shadow: #ff3300;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 2rem;
+  border: #00ffff 2px solid;
+  text-align: center;
+  white-space: nowrap;           /* 🔹 Prevent text from wrapping */
+  border-radius: 30px;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px);
+  padding: 10px 20px;
+}
+
+/* --- Player Grid --- */
+.squad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+/* --- Player Card --- */
+.squad-grid div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(64, 233, 225, 0.916);
+  border-radius: 15px;
+  padding: 1rem 1.4rem;
+  width: 100%;
+  max-width: 320px;
+  color: white;
+  box-shadow: 0 4px 16px rgba(0, 255, 255, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Player Number --- */
+.player-number {
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: #ffcc00;
+  color: #000;
+  border-radius: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 255, 0, 0.6);
+}
+
+/* --- Player Name --- */
+.player-name {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(34, 58, 240, 0.938);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  color: #ffffff;
+  flex-grow: 1;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+#team1Squad.team-squad {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+#team2Squad.team-squad {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+/* --- Team Accent Colors --- */
+.team-squad.team1 .squad-grid div {
+  border-left: 6px solid #00ffff;
+}
+
+.team-squad.team2 .squad-grid div {
+  border-left: 6px solid #ff00cc;
+}
+
+.team-squad.team2 h2 {
+  background: linear-gradient(to right, #ff00cc, #ff3300, #ffcc00);
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- Animations --- */
+/* --- Shield Wrapper --- */
+.shield-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+#team1,
+#shieldLeft {
+  animation: collideLeft 0.8s ease-in-out forwards;
+}
+
+#shieldRight {
+  animation: collideRight 0.8s ease-in-out forwards;
+}
+
+/* --- Left Shield Collision --- */
+@keyframes collideLeft {
+  0% {
+    transform: translateX(-200px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(30px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* --- Right Shield Collision --- */
+@keyframes collideRight {
+  0% {
+    transform: translateX(200px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-30px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+

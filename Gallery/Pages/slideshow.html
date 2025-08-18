@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slideshow</title>
+  <style>
+    body {
+      background-color: #000;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url("../../Utils/Assets/Images/khokhoStadium.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      position: absolute;
+    }
+    img.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <img id="slideImage" src="" alt="Slideshow Image" />
+  <script>
+    const slideImage = document.getElementById('slideImage');
+    let images = [];
+    let currentIndex = 0;
+    let intervalId = null;
+    let isPlaying = true;
+
+    async function initSlideshow() {
+      const { folderPath, files } = await window.electronAPI.loadSlideshowImages();
+      images = files;
+
+      if (images.length > 0) {
+        showImage();
+        startSlideshow();
+      } else {
+        console.warn("No images found to start slideshow.");
+      }
+    }
+
+  function showImage() {
+    slideImage.classList.remove('visible');
+    setTimeout(() => {
+      const imagePath = `file://${images[currentIndex].replace(/\\/g, '/')}`;
+      slideImage.src = encodeURI(imagePath);
+      slideImage.classList.add('visible');
+    }, 100);
+  }
+
+    function startSlideshow() {
+      if (intervalId) clearInterval(intervalId);
+      intervalId = setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage();
+      }, 5000);
+      isPlaying = true;
+    }
+
+    function stopSlideshow() {
+      clearInterval(intervalId);
+      intervalId = null;
+      isPlaying = false;
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) {
+        stopSlideshow();
+      } else {
+        startSlideshow();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        togglePlayPause();
+      }
+      else if (e.key === "Escape") {
+        window.electronAPI.closeWindow();
+      }
+    });
+
+    // ✅ Start the slideshow
+    initSlideshow();
+  </script>
+</body>
+</html>
