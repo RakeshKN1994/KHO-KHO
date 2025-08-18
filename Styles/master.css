@@ -1,0 +1,74 @@
+.container {
+  display: flex;
+  justify-content: center; /* Center both panels horizontally */
+  gap: 8rem; /* Space between left and right panels */
+  width: 100%;
+  padding: 2rem;
+  margin-top: 20vh;
+  box-sizing: border-box;
+}
+
+.left-panel,
+.right-panel {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column for vertical alignment */
+  gap: 1.5rem;
+  flex: 1; /* Panels take equal available width */
+  max-width: 600px;
+}
+
+.left-panel .row,
+.right-panel .row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two columns for inputs/buttons in a row */
+  gap: 1.2rem;
+}
+
+.left-panel select,
+.left-panel button,
+.right-panel button,
+#team1,
+#team2,
+#tossWonBy,
+#choice {
+  width: 100%;
+  padding: 1rem;
+  font-size: 0.75rem;
+  border-radius: 8px;
+  box-sizing: border-box;
+  border: none;
+  font-weight: bold;
+  background-color: #00bcd4;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.left-panel select:hover,
+.left-panel button:hover,
+.right-panel button:hover {
+  background-color: #008ba3;
+}
+
+#nextButton {
+  background-color: #b2ae25;
+}
+
+#startButton {
+  background-color: #21f359;
+}
+
+#nextButton:hover {
+  background-color: #b9b65e;
+}
+
+#startButton:hover {
+  background-color: #5ea16f;
+}
+
+#exitBtn {
+  background-color: #f44336;
+}
+
+#exitBtn:hover {
+  background-color: #d32f2f;
+}

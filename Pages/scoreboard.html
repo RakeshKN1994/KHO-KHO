@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kho-Kho Scoreboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Styles/common.css" />
+  <link rel="stylesheet" href="../Styles/scoreboard.css" />
+</head>
+<body>
+  <div class="header-container">
+    <img id="logo" src="../Assets/Images/logo.png" />
+    <h1 id="tournamentTitle">SOKKE OPEN KHO-KHO TOURNAMENT</h1>
+  </div>
+  <div class="scoreboard">
+    <div class="team" id="team1">
+      <div class="team-role attacker-role">ATTACKER</div>
+      <div class="team-name">TEAM 1</div>
+      <div class="score-container1" id="scorecontainer1">
+        <div class="score" id="scoreteam1">0</div>
+        <div class="innings-box" id="inningsteam1">
+          <div class="innings-row">
+            <button class="innings-btn" data-team="team1" data-innings="1">INNINGS 1</button>
+            <span id="innings1team1" class="innings-score">0</span>
+          </div>
+          <div class="innings-row">
+            <button class="innings-btn" data-team="team1" data-innings="2">INNINGS 2</button>
+            <span id="innings2team1" class="innings-score">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timer-wrapper">
+      <div class="stage-turn-container">
+        <div id="stageLabel">GROUP A</div>
+        <div id="turnLabel">TURN 1</div>
+      </div>
+      <div id="breakLabel"></div>
+      <div class="timer" contenteditable="true" id="timer">09:00</div>
+    </div>
+    <div class="team" id="team2">
+      <div class="team-role defender-role">DEFENDER</div>
+      <div class="team-name">TEAM 2</div>
+      <div class="score-container2" id="scorecontainer2">
+        <div class="score" id="scoreteam2">0</div>
+        <div class="innings-box" id="inningsteam2">
+          <div class="innings-row">
+            <button class="innings-btn" data-team="team2" data-innings="1">INNINGS 1</button>
+            <span id="innings1team2" class="innings-score">0</span>
+          </div>
+          <div class="innings-row">
+            <button class="innings-btn" data-team="team2" data-innings="2">INNINGS 2</button>
+            <span id="innings2team2" class="innings-score">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Screen -->
+  <div id="overlay">
+    <div id="overlay-text">TIME UP</div>
+  </div>
+  <script src="../Scripts/translations.js"></script>
+  <script src="../Scripts/scoreboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* Scoreboard Container */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 3vw;
+  margin: 0 auto;
+  width: 95%;
+  height: 55vh;
+  padding: 2vh 2vw;
+  background: linear-gradient(145deg, rgba(0, 31, 63, 0.9), rgba(20, 20, 20, 0.85));
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* Break Label */
+#breakLabel {
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: bold;
+  color: #ff9800;
+  text-shadow: 0 0 12px rgba(255, 152, 0, 0.8);
+  margin-bottom: 0.5vh;
+  text-align: center;
+  height: 1.5em;
+}
+
+/* Team Container */
+.team {
+  flex: 1;
+  border-radius: 18px;
+  padding: 2vh 2vw;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.05),
+              0 6px 16px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.team:hover {
+  transform: scale(1.02);
+}
+
+/* Role & Name */
+.team-role {
+  font-size: clamp(14px, 2vw, 28px);
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 1vh;
+}
+
+.attacker-role { color: #ff4444 !important; text-shadow: 0 0 10px rgba(255, 0, 0, 0.7); }
+.defender-role { color: #4cff4c !important; text-shadow: 0 0 10px rgba(0, 255, 0, 0.7); }
+
+.team-name {
+  font-size: clamp(28px, 6vw, 56px);
+  font-weight: bold;
+  color: #ffcc00;
+  margin-bottom: 1vh;
+}
+
+/* Score */
+.score {
+  font-size: clamp(120px, 16vw, 200px);
+  font-weight: bold;
+  color: white;
+  margin: 2vh 0 4vh;
+  user-select: none;
+}
+
+/* Timer Section */
+.timer-wrapper {
+  flex: 0.8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 1vh 1vw;
+}
+
+.stage-turn-container {
+  margin-top: 200px;
+}
+
+#stageLabel, #turnLabel {
+  background: linear-gradient(135deg, #44e2d7, #229d90);
+  border-radius: 12px;
+  padding: 1vh 2vw;
+  font-weight: bold;
+  font-size: clamp(20px, 2.5vw, 32px);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  min-width: 160px;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#turnLabel {
+  background: linear-gradient(135deg, #ce8e3f, #229d90);
+ }
+
+.timer {
+  margin-top: 40px;
+  font-size: clamp(90px, 12vw, 160px);
+  font-weight: bold;
+  color: #22e6c9;
+  text-shadow: 0 0 20px rgba(34, 230, 201, 0.9);
+  transition: box-shadow 0.3s ease;
+}
+
+.timer:hover {
+  box-shadow: 0 0 30px rgba(34, 230, 201, 0.8);
+}
+
+/* Overlay */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 31, 63, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#overlay.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+#overlay-text {
+  color: #ff9800;
+  font-size: clamp(80px, 12vw, 180px);
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Score Containers */
+.score-container1,
+.score-container2 {
+  background: rgba(0, 31, 63, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 14px;
+  padding: 1vh 1vw;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Innings Section */
+.innings-box {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1vh;
+  margin-top: 2vh;
+  padding: 1vh 1vw;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #f39c12;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 12px rgba(243, 156, 18, 0.7);
+}
+
+.innings-row {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  justify-content: center;
+}
+
+.innings-btn {
+  padding: 1vh 2vw;
+  font-size: clamp(14px, 1.4vw, 20px);
+  background: linear-gradient(145deg, #f39c12, #d35400);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(243, 156, 18, 0.6);
+  transition: all 0.3s ease;
+}
+
+.innings-btn:hover {
+  background: linear-gradient(145deg, #ffb733, #e67e22);
+  transform: scale(1.05);
+}
+
+.innings-score {
+  font-size: clamp(14px, 1.6vw, 24px);
+  color: #fff;
+  font-weight: bold;
+  min-width: 35px;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .scoreboard {
+    flex-direction: column;
+    height: auto;
+    gap: 4vh;
+    padding: 3vh 4vw;
+  }
+  .team, .timer-wrapper {
+    width: 100%;
+  }
+  .score {
+    font-size: 18vw;
+  }
+}
+

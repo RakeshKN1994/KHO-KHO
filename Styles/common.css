@@ -1,0 +1,30 @@
+html,body {
+  background-color: black;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  flex-wrap: wrap;
+  padding: 2vh 2vw;
+  border-radius: 30px;
+}
+
+#logo {
+  height: 12vh;
+}
+
+#tournamentTitle {
+  font-size: 2vw;
+  font-family: 'Teko', sans-serif;
+  color: #FFD700;
+  text-shadow: 2px 2px 8px #000, 0 0 10px #D4AF37;
+  background-color: #1A3E7A;
+  padding: 1vw 2vw;
+  border-radius: 30px;
+  border: 2px solid #FFD700;
+  box-shadow: 2px 2px 8px #000, 0 0 10px #FFD700;
+  transform: perspective(500px) translateZ(10px);
+}

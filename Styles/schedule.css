@@ -1,0 +1,74 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #001f3f, #004080 60%, #007f00);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px;
+}
+
+.left-section, .right-section {
+    flex: 1;
+    min-width: 45%;
+}
+
+.container {
+    width: 95%;
+    margin: 0 auto;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    display: inline-block;
+    padding: 10px 30px;
+    background: #002060;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 0 20px #fff;
+}
+
+.match-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 50px;
+    word-spacing: normal;
+}
+
+.match-row {
+    display: grid;
+    grid-template-columns: 60px 100px 1fr 60px 1fr; /* counter | group | team1 | vs | team2 */
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 100%;
+    font-weight: bold;
+    box-shadow: 0 0 5px #fff;
+    align-items: center;
+    text-align: center;
+}
+
+.counter, .group-name, .team-name, .vs {
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.team-name {
+    text-align: center;
+}

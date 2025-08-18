@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="../Styles/nextmatch.css" />
+  <link rel="stylesheet" href="../Styles/common.css" />
+</head>
+<body>
+  <div class="header-container">
+    <img id="logo" src="../Assets/Images/logo.png" />
+    <h1 id="tournamentTitle">SOKKE OPEN KHO-KHO TOURNAMENT</h1>
+  </div>
+  <div class="nextMatch-container">
+    <h2 id="nextMatchTitle" class="nextMatch-title">NEXT MATCH</h2>
+    <h3 id="stage">STAGE</h3>
+  </div>
+  <div class="team-container">
+    <div id="team1">TEAM A</div>
+    <div id="vs">VS</div>
+    <div id="team2">TEAM B</div>
+  </div>
+  <div id="tossInfo" class="toss-container">
+    <!--<video id="coinTossVideo" width="200" autoplay muted loop playsinline>
+      <source src="../Assets/Videos/cointoss.mp4.webm" type="video/mp4" />
+    </video>-->
+    <div id="tossWonBy">TOSS WON BY</div>
+    <div id="choice">CHOICE</div>
+  </div>
+  <div id="squadOverlay" style="display: none;">
+    <div class="squad-wrapper">
+
+      <!-- Team 1 -->
+      <div class="team-squad" id="team1Squad">
+        <h2 id="squadteam1Name">TEAM A</h2>
+        <div class="squad-grid" id="squadteam1List"></div>
+      </div>
+
+      <!-- Team 2 -->
+      <div class="team-squad" id="team2Squad">
+        <h2 id="squadteam2Name">TEAM B</h2>
+        <div class="squad-grid" id="squadteam2List"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../Scripts/translations.js"></script>
+  <script src="../Scripts/squads.js"></script>
+  <script src="../Scripts/nextmatch.js"></script>
+</body>
+</html>

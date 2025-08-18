@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Trophy Teams</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      perspective: 1000px;
+    }
+
+    .trophy-container {
+      position: relative;
+      width: 2000px;
+      height: 2000px;
+      transform-style: preserve-3d;
+    }
+
+    #trophy {
+      width: 1000px;
+      height: 1000px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    .team-circle {
+      position: absolute;
+      width: 120px;
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+      top: 50%;
+      left: 50%;
+      transform-origin: 50% -200px; /* radius for horizontal rotation */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="trophy-container">
+    <img id="trophy" src="../Assets/Images/trophy.png" alt="Trophy">
+  </div>
+
+  <script>
+    const groupStageTeams = {
+      GROUPA: ["SOKKE", "MYDURU", "MADRALLI", "UJJINI"],
+      GROUPB: ["CHIGATERI", "HARALU", "YARLAKATTE", "MACHIKERE"],
+      GROUPC: ["KASTURIPURA", "KAMBATHALLI", "BELLODI", "TAVARAGI"],
+      GROUPD: ["ITAGI", "GADIMAKUNTE", "TAVARAGI", "BELLODI"]
+    };
+
+    const container = document.querySelector('.trophy-container');
+    const radius = 420; // wider circle
+    const allTeams = Object.values(groupStageTeams).flat();
+    const teamElements = [];
+
+    // Create team elements with more spacing
+    const angleGap = 360 / allTeams.length;
+    allTeams.forEach((team, index) => {
+      const div = document.createElement('div');
+      div.className = 'team-circle';
+      div.textContent = team;
+      container.appendChild(div);
+      teamElements.push({ el: div, angle: angleGap * index });
+    });
+
+    // Animate horizontal rotation
+    function rotateTeams() {
+      teamElements.forEach(team => {
+        team.angle += 0.2; // slower rotation
+        team.el.style.transform = `rotateY(${team.angle}deg) translateZ(${radius}px)`;
+      });
+      requestAnimationFrame(rotateTeams);
+    }
+
+    rotateTeams();
+  </script>
+
+</body>
+</html>

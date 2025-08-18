@@ -1,0 +1,29 @@
+# Node modules (if using npm)
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+
+# Electron / build outputs (if you ever package your app)
+dist/
+out/
+build/
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+
+# VS Code settings (optional)
+.vscode/
+
+# Result file
+matchResults.xlsx

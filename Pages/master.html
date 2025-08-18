@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="../Styles/master.css"/>
+    <link rel="stylesheet" href="../Styles/common.css"/>
+	</head>
+  <body>
+    <div class="header-container">
+      <img id="logo" src="../Assets/Images/logo.png" />
+      <h1 id="tournamentTitle">SOKKE OPEN KHO-KHO TOURNAMENT</h1>
+    </div>
+    <div class="container">
+      <div class="left-panel">
+        <div class="row">
+          <select id="stage">
+            <option value="">SELECT STAGE</option>
+          </select>
+          <select id="timer">
+            <option value="">SELECT TIMER</option>
+          </select>
+	      </div>
+        <div class="row">
+          <select id="team1">
+            <option value="">SELECT TEAM 1</option>
+          </select>
+          <select id="team2">
+            <option value="">SELECT TEAM 2</option>
+          </select>
+        </div>
+        <div class="row">
+          <select id="tossWonBy">
+            <option value="">TOSS WON BY</option>
+          </select>
+          <select id="choice">
+            <option value="">SELECT CHOICE</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="nextButton" onclick="nextMatch()">NEXT MATCH</button>
+          <button id="startButton" onclick="startMatch()">START MATCH</button>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="row">
+          <button onclick="openWindow('Pages/pointstable.html')">POINTS TABLE</button>
+          <button onclick="openWindow('Pages/bracket.html')">BRACKET</button>
+          <button onclick="openWindow('Pages/compete.html')">COMPETE</button>
+          <button >GALLERY</button>
+        </div>
+        <div class="row">
+          <button onclick="openWindow('Pages/schedule.html')">SCHEDULE</button>
+          <button >ALL SQUADS</button>
+          <button >RESULTS</button>
+          <button id="exitBtn">EXIT</button>
+        </div>
+      </div>
+    </div>
+    <script src="../Scripts/translations.js"></script>
+    <script src="../Scripts/squads.js"></script>
+    <script src="../Scripts/master.js"></script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+.nextMatch-title {
+  text-align: center;
+  margin-top: 1rem;   /* space below header */
+  font-size: 4rem;    /* adjust size as needed */
+  color: #d3b5b5;     /* match your theme */
+  text-transform: uppercase;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+#stage {
+  text-align: center;
+}
+
+.team-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+  z-index: 1;
+  margin: 2rem 0;
+}
+
+.team-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+  z-index: 1;
+}
+
+#team1,
+#team2 {
+  color: #ecf1eb;
+  font-size: 7rem;
+  text-align: center;
+  font-weight: bold;
+  background: linear-gradient(to bottom, #1723d1, #5fb9d1);
+  padding: 1rem 2rem;
+  border-radius: 32px;
+}
+
+#vs {
+  font-size: 6rem;
+  color: #ffffff;
+  font-weight: bold;
+  position: static;
+}
+
+#tossInfo {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#tossWonBy,
+#choice,
+#stage {
+  font-size: 50px;
+  color: white;
+}
+
+#coinTossVideo {
+  width: 300px;
+  height: auto;
+  border-radius: 10px;
+}
+
+#tossText {
+  background-color: rgb(184, 175, 175);
+  display: flex;
+  font-size: 3rem;
+  color: #0b0c0c;
+  border-radius: 30px;
+  text-align: center;
+  padding: 2vh 2vw 2vh 2vw;
+}
+
+/* Team Section Container */
+.team-squad {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Team Title */
+.team-squad h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #00e676, #00bfa5);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+/* Squad Wrapper */
+.squad-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  padding: 2vh 2vw;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Overlay Container */
+#squadOverlay {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 80px);
+  display: none;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  overflow-y: auto;
+}
+
+.squad-wrapper {
+  display: flex;
+  justify-content: space-around;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.team-squad {
+  text-align: center;
+}
+
+.squad-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 per row */
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.player-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  border: 2px solid #444;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  min-height: 60px;
+}
+
+.player-name {
+  font-size: 14px;
+}
+
+.player-number {
+  font-size: 12px;
+  color: #666;
+}

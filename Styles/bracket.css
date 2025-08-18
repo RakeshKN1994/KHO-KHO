@@ -1,0 +1,86 @@
+.bracket-container {
+  display: flex;
+  justify-content: center;
+  gap: 55vw; /* space between left and right columns */
+  margin-top: 4vh;
+  padding: 0 5vw; /* optional horizontal padding */
+  flex-wrap: wrap; /* allow wrapping on small screens */
+}
+
+.bracket-left-container,
+.bracket-right-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+button {
+  height: 8vh;
+  width: 20vw;
+  min-width: 150px;  /* fallback for smaller screens */
+  max-width: 250px;  /* upper cap to prevent too large buttons */
+  background: linear-gradient(to bottom, #1498d0, #2fb2d2);
+  color: white;
+  font-size: 1vw;
+  cursor: pointer;
+  text-transform: uppercase;
+  border-radius: 2vw;
+  border: none;
+}
+
+button.advance-left,
+button.advance-right {
+  background: linear-gradient(to bottom, #aca71a, #979c35);
+}
+
+button.advance-further-left,
+button.advance-further-right {
+  background: linear-gradient(to bottom, #a23315, #9d4c29);
+}
+
+.advance-left {
+  transform: translateX(16vw);
+}
+
+.advance-right {
+  transform: translateX(-16vw);
+}
+
+.advance-further-left {
+  transform: translateX(27vw);
+}
+
+.advance-further-right {
+  transform: translateX(-27vw);
+}
+
+#trophyContainer {
+  position: absolute;
+  top: 38%;
+  left: 43.5%;
+  z-index: 10;
+  cursor: pointer;
+  width: 15vw;
+  height: 15vw;
+  min-width: 100px;
+  min-height: 100px;
+}
+
+#trophy {
+  width: 100%;
+  height: auto;
+  animation: moveTrophy 1.5s ease-in-out infinite alternate;
+}
+
+#trophy.paused {
+  animation-play-state: paused;
+}
+
+@keyframes moveTrophy {
+  from {
+    transform: translateX(-6vw);
+  }
+  to {
+    transform: translateX(6vw);
+  }
+}
